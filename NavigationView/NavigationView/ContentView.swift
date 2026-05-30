@@ -39,8 +39,22 @@ struct IconView: View {
     }
 }
 
+struct NavigationItemView: View {
+    var cor: Color
+    var label: String
+    var icon: String
+    var body: some View {
+        NavigationLink(destination: ItemView(cor: cor, label: label, icon:icon)) {
+            HStack {
+                IconView(icon: icon)
+            }
+        }
+    }
+}
+
 
 struct ContentView: View {
+    @State private var mensagem: String = ""
     private var trashIcon: String = "trash.circle.fill"
     private var jakeIcon: String = "jake"
     private var personIcon: String = "person.circle.fill"
@@ -57,30 +71,20 @@ struct ContentView: View {
     
     var body: some View {
         NavigationStack {
+            TextField("Digite uma mensagem", text: $mensagem)
+                .multilineTextAlignment(.center)
+                .font(.title)
+                .padding()
             LazyVGrid(columns: columns, spacing: 10.0){
-                NavigationLink(destination: ItemView(cor: Color.pink, label: "taylor", icon: taylorIcon)) {
-                    HStack{
-                        IconView(icon: taylorIcon)
-                    }
-                }.navigationTitle(Text("Menu de famosos").font(.system(size: 50, weight: .bold, design: .rounded)))
-                NavigationLink(destination: ItemView(cor: Color.blue, label: "sabrina", icon: sabrinaIcon)) {
-                    HStack{
-                        IconView(icon: sabrinaIcon)
-                    }
-                }
-                NavigationLink(destination: ItemView(cor: Color.gray, label: "ex da taylor", icon: jakeIcon)) {
-                    HStack{
-                        IconView(icon: jakeIcon)
-                    }
-                }
-                NavigationLink(destination: ItemView(cor: Color.white, label: "Britney Spears", icon: britneyIcon)) {
-                    HStack{
-                        IconView(icon: britneyIcon)
-                    }
-                }
+                NavigationItemView(cor: .pink, label: mensagem, icon: taylorIcon)
+                    .navigationTitle(Text("Menus de famosos"))
+                NavigationItemView(cor: .blue, label: mensagem, icon: sabrinaIcon)
+                NavigationItemView(cor: .yellow, label: mensagem, icon: jakeIcon)
+                NavigationItemView(cor: .red, label: mensagem, icon: britneyIcon)
+            
             }
             
-        }.navigationTitle(Text("Menus de famosos"))
+        }
        
     }
 }
